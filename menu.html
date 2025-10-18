@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="https://p7.hiclipart.com/preview/141/595/807/logo-coffee-mockup-download-coffee-logo-display-prototype.jpg"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu - Khmer Coffee House</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Print-specific styles for A4 */
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        line-height: 1.4;
+        color: #2c1810;
+        background: #faf8f5;
+        font-size: 12pt;
+      }
+
+      .menu-container {
+        max-width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        background: linear-gradient(to bottom, #faf8f5 0%, #f5f2ed 100%);
+        padding: 20mm;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      /* Header Section */
+      .menu-header {
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 3px solid #8b4513;
+        padding-bottom: 20px;
+      }
+
+      .logo-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .logo-icon {
+        font-size: 2.5rem;
+        color: #8b4513;
+        margin-right: 15px;
+      }
+
+      .restaurant-name {
+        font-size: 2.2rem;
+        font-weight: bold;
+        color: #8b4513;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+      }
+
+      .menu-subtitle {
+        font-size: 1.1rem;
+        color: #a0522d;
+        font-style: italic;
+        margin-top: 5px;
+      }
+
+      .contact-info {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: #654321;
+      }
+
+      /* Menu Sections */
+      .menu-section {
+        margin-bottom: 35px;
+      }
+
+      .section-header {
+        background: linear-gradient(to right, #8b4513, #a0522d);
+        color: white;
+        padding: 8px 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+
+      /* Menu Items */
+      .menu-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px dotted #d4a574;
+      }
+
+      .item-info {
+        flex: 1;
+        margin-right: 15px;
+      }
+
+      .item-name {
+        font-weight: bold;
+        color: #8b4513;
+        font-size: 1rem;
+        margin-bottom: 3px;
+      }
+
+      .item-description {
+        font-size: 0.85rem;
+        color: #654321;
+        font-style: italic;
+        line-height: 1.3;
+      }
+
+      .item-price {
+        font-weight: bold;
+        color: #8b4513;
+        font-size: 1.1rem;
+        white-space: nowrap;
+      }
+
+      /* Special Sections */
+      .special-section {
+        background: linear-gradient(135deg, #f4e4c1, #e6d3a3);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 2px solid #d4a574;
+      }
+
+      .special-header {
+        text-align: center;
+        color: #8b4513;
+        font-size: 1.4rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+      }
+
+      /* Footer */
+      .menu-footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 2px solid #8b4513;
+      }
+
+      .footer-text {
+        font-size: 0.9rem;
+        color: #654321;
+        margin-bottom: 10px;
+      }
+
+      .social-icons {
+        font-size: 1.2rem;
+        color: #8b4513;
+        margin-top: 10px;
+      }
+
+      .social-icons i {
+        margin: 0 8px;
+      }
+
+      /* Decorative Elements */
+      .coffee-bean-decoration {
+        text-align: center;
+        font-size: 1.5rem;
+        color: #d4a574;
+        margin: 20px 0;
+      }
+
+      /* Print Button */
+      .print-button {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #8b4513;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        z-index: 1000;
+      }
+
+      .print-button:hover {
+        background: #a0522d;
+      }
+
+      /* Responsive */
+      @media print {
+        body {
+          background: white;
+        }
+        .menu-container {
+          box-shadow: none;
+          padding: 15mm;
+        }
+        .print-button {
+          display: none;
+        }
+      }
+
+      @media screen and (max-width: 768px) {
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .menu-container {
+          padding: 15px;
+          margin: 10px;
+        }
+
+        .contact-info {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+      "
+    >
+      <!-- <i></i> -->
+      <a href="/index.html">
+        <button
+          style="
+            padding: 8px;
+            background-color: rgb(136, 94, 38);
+            cursor: pointer;
+            margin-left: 230px;
+            border: none;
+            color: #ffffff;
+            width: 100px;
+            font-size: larger;
+            border-radius:5px;
+            margin-top: 9px;
+          "
+        >
+          Back
+        </button>
+      </a>
+    </div>
+    <button class="print-button" onclick="window.print()">
+      <i class="fas fa-print"></i> Print Menu
+    </button>
+
+    <div class="menu-container">
+      <!-- Header -->
+      <div class="menu-header">
+        <div class="logo-section">
+          <i class="fas fa-coffee logo-icon"></i>
+          <h1 class="restaurant-name">Khmer Coffee House</h1>
+        </div>
+        <p class="menu-subtitle">Premium Cambodian Coffee & Specialty Drinks</p>
+        <div class="contact-info">
+          <span
+            ><i class="fas fa-map-marker-alt"></i> #123 Street 240, Riverside,
+            Phnom Penh</span
+          >
+          <span><i class="fas fa-phone"></i> +855 23 123 4567</span>
+          <span><i class="fas fa-globe"></i> khmercoffeehouse.com</span>
+        </div>
+      </div>
+
+      <div class="coffee-bean-decoration">
+        <i class="fas fa-coffee"></i> ❖ <i class="fas fa-coffee"></i> ❖
+        <i class="fas fa-coffee"></i>
+      </div>
+
+      <!-- HOT COFFEE SECTION -->
+      <div class="menu-section">
+        <div class="section-header">
+          <i class="fas fa-fire"></i> Hot Coffee <i class="fas fa-fire"></i>
+        </div>
+        <div class="menu-grid">
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Khmer Premium Black</div>
+                <div class="item-description">
+                  Strong black coffee from Mondulkiri province
+                </div>
+              </div>
+              <div class="item-price">$3.50</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Traditional Cambodian</div>
+                <div class="item-description">
+                  With sweetened condensed milk
+                </div>
+              </div>
+              <div class="item-price">$3.00</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Coconut Coffee</div>
+                <div class="item-description">Fresh coconut milk blend</div>
+              </div>
+              <div class="item-price">$4.75</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Americano</div>
+                <div class="item-description">Hot water & espresso</div>
+              </div>
+              <div class="item-price">$3.50</div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Café Latte</div>
+                <div class="item-description">Steamed milk & espresso</div>
+              </div>
+              <div class="item-price">$4.25</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Cappuccino</div>
+                <div class="item-description">Foam, milk & espresso</div>
+              </div>
+              <div class="item-price">$4.50</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Mocha</div>
+                <div class="item-description">Chocolate & espresso</div>
+              </div>
+              <div class="item-price">$5.25</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Espresso</div>
+                <div class="item-description">Double shot premium beans</div>
+              </div>
+              <div class="item-price">$2.50</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coffee-bean-decoration">
+        <i class="fas fa-coffee"></i> ❖ <i class="fas fa-coffee"></i> ❖
+        <i class="fas fa-coffee"></i>
+      </div>
+
+      <!-- ICED COFFEE SECTION -->
+      <div class="menu-section">
+        <div class="section-header">
+          <i class="fas fa-snowflake"></i> Iced Coffee
+          <i class="fas fa-snowflake"></i>
+        </div>
+        <div class="menu-grid">
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Iced Cambodian Latte</div>
+                <div class="item-description">Smooth with fresh milk</div>
+              </div>
+              <div class="item-price">$4.25</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Iced Americano</div>
+                <div class="item-description">Cold water & espresso</div>
+              </div>
+              <div class="item-price">$3.75</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Mocha Frappé</div>
+                <div class="item-description">
+                  Blended with chocolate & cream
+                </div>
+              </div>
+              <div class="item-price">$5.75</div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Caramel Macchiato</div>
+                <div class="item-description">Iced with caramel syrup</div>
+              </div>
+              <div class="item-price">$5.25</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Bubble Tea Coffee</div>
+                <div class="item-description">With tapioca pearls</div>
+              </div>
+              <div class="item-price">$4.50</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Coconut Iced Coffee</div>
+                <div class="item-description">Fresh coconut milk blend</div>
+              </div>
+              <div class="item-price">$4.75</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECIALTY SECTION -->
+      <div class="special-section">
+        <div class="special-header">
+          <i class="fas fa-star"></i> Khmer Specialties
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Angkor Sunrise</div>
+              <div class="item-description">
+                Coconut latte with palm sugar & spices
+              </div>
+            </div>
+            <div class="item-price">$5.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Mekong Mocha</div>
+              <div class="item-description">River-blend chocolate coffee</div>
+            </div>
+            <div class="item-price">$6.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Royal Palace</div>
+              <div class="item-description">Premium beans with gold leaf</div>
+            </div>
+            <div class="item-price">$7.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Tonle Sap Cold Brew</div>
+              <div class="item-description">24-hour steeped local beans</div>
+            </div>
+            <div class="item-price">$4.25</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEA SECTION -->
+      <div class="menu-section">
+        <div class="section-header">
+          <i class="fas fa-leaf"></i> Tea Selection <i class="fas fa-leaf"></i>
+        </div>
+        <div class="menu-grid">
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Green Tea</div>
+                <div class="item-description">Premium jasmine green tea</div>
+              </div>
+              <div class="item-price">$2.50</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Herbal Tea</div>
+                <div class="item-description">Local Cambodian herbs</div>
+              </div>
+              <div class="item-price">$3.00</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Chai Latte</div>
+                <div class="item-description">Spiced tea with steamed milk</div>
+              </div>
+              <div class="item-price">$4.00</div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Bubble Tea</div>
+                <div class="item-description">With tapioca pearls</div>
+              </div>
+              <div class="item-price">$3.50</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Iced Tea</div>
+                <div class="item-description">Fresh brewed & chilled</div>
+              </div>
+              <div class="item-price">$2.75</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Lemongrass Tea</div>
+                <div class="item-description">Traditional Cambodian</div>
+              </div>
+              <div class="item-price">$3.25</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERTS SECTION -->
+      <div class="menu-section">
+        <div class="section-header">
+          <i class="fas fa-utensils"></i> Desserts
+          <i class="fas fa-utensils"></i>
+        </div>
+        <div class="menu-grid">
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Coconut Cookie</div>
+                <div class="item-description">
+                  Fresh baked with local coconut
+                </div>
+              </div>
+              <div class="item-price">$3.50</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Banana Fritters</div>
+                <div class="item-description">Crispy with palm sugar</div>
+              </div>
+              <div class="item-price">$4.00</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Sticky Rice Cake</div>
+                <div class="item-description">With mango topping</div>
+              </div>
+              <div class="item-price">$3.00</div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Cambodian doughnut</div>
+                <div class="item-description">Traditional fried pastry</div>
+              </div>
+              <div class="item-price">$2.50</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Palm Sugar Cake</div>
+                <div class="item-description">Moist sponge cake</div>
+              </div>
+              <div class="item-price">$3.75</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">Fresh Fruit Plate</div>
+                <div class="item-description">Seasonal tropical fruits</div>
+              </div>
+              <div class="item-price">$4.50</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coffee-bean-decoration">
+        <i class="fas fa-coffee"></i> ❖ <i class="fas fa-coffee"></i> ❖
+        <i class="fas fa-coffee"></i>
+      </div>
+
+      <!-- Footer -->
+      <div class="menu-footer">
+        <div class="footer-text">
+          <i class="fas fa-leaf"></i> Sustainability Promise: Direct trade with
+          Cambodian farmers
+        </div>
+        <div class="footer-text">
+          <i class="fas fa-clock"></i> Open Daily: Mon-Fri 7AM-9PM | Sat-Sun
+          8AM-10PM
+        </div>
+        <div class="social-icons" style="cursor: pointer">
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-whatsapp"></i>
+          <a
+            href="https://t.me/Desplaycheckoutbot"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-telegram"></i>
+          </a>
+        </div>
+        <div class="footer-text" style="margin-top: 15px; font-size: 0.8rem">
+          <i class="fas fa-qrcode"></i> Scan to Order Online • WhatsApp: +855 12
+          345 678
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Print functionality
+      function printMenu() {
+        window.print();
+      }
+
+      // Add print button functionality
+      document
+        .querySelector(".print-button")
+        .addEventListener("click", printMenu);
+
+      // Auto-print on Ctrl+P
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey && e.key === "p") {
+          e.preventDefault();
+          printMenu();
+        }
+      });
+    </script>
+  </body>
+</html>

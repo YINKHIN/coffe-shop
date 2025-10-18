@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="https://p7.hiclipart.com/preview/141/595/807/logo-coffee-mockup-download-coffee-logo-display-prototype.jpg"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khmer Coffee House</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8f5f0;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #6b4423, #8b6f47);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 0.5rem;
+      }
+      /* Cart Item Styles */
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        position: relative;
+      }
+
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+
+      .cart-item-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 1rem;
+        flex-shrink: 0;
+      }
+
+      .cart-item-info {
+        flex: 1;
+        margin-right: 1rem;
+      }
+
+      .cart-item-title {
+        font-weight: bold;
+        color: #6b4423;
+        margin-bottom: 0.3rem;
+      }
+
+      .cart-item-price {
+        color: #ff6b6b;
+        font-size: 0.9rem;
+      }
+
+      /* Quantity Controls */
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .quantity-btn {
+        background: #f0f0f0;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .quantity-btn:hover {
+        background: #e0e0e0;
+      }
+
+      /* Delete Button */
+      .delete-btn {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0.5rem;
+        transition: all 0.3s;
+      }
+
+      .delete-btn:hover {
+        background: #ff5252;
+        transform: scale(1.1);
+      }
+
+      .delete-btn i {
+        font-size: 0.9rem;
+      }
+
+      /* Empty Cart State */
+      .empty-cart {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: #999;
+      }
+
+      .empty-cart i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: #d4a574;
+      }
+
+      .empty-cart p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Cart Actions */
+      .cart-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 2px solid #f0f0f0;
+      }
+
+      .clear-cart-btn {
+        background: transparent;
+        color: #ff6b6b;
+        border: 2px solid #ff6b6b;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+      }
+
+      .clear-cart-btn:hover {
+        background: #ff6b6b;
+        color: white;
+      }
+
+      /* Responsive Cart */
+      @media (max-width: 480px) {
+        .cart-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .cart-item-image {
+          align-self: flex-start;
+        }
+
+        .quantity-controls {
+          align-self: flex-end;
+        }
+
+        .cart-actions {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links li {
+        margin-left: 2rem;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #f4e4c1;
+      }
+
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff6b6b;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+            rgba(107, 68, 35, 0.8),
+            rgba(139, 111, 71, 0.8)
+          ),
+          url("https://texascoffeeschool.com/wp-content/uploads/2021/10/DSC_0052-scaled.jpg")
+            no-repeat center center/cover;
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-top: 80px;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: #ff6b6b;
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Featured Products Section */
+      .featured {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: #6b4423;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 250px;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-info {
+        padding: 1.5rem;
+      }
+
+      .product-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #6b4423;
+      }
+
+      .product-description {
+        color: #666;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .product-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #ff6b6b;
+        margin-bottom: 1rem;
+      }
+
+      .add-to-cart {
+        width: 100%;
+        padding: 0.8rem;
+        background: #6b4423;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .add-to-cart:hover {
+        background: #8b6f47;
+      }
+
+      /* About Preview Section */
+      .about-preview {
+        background: white;
+        padding: 4rem 0;
+        margin: 4rem 0;
+      }
+
+      .about-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-text h2 {
+        font-size: 2.5rem;
+        color: #6b4423;
+        margin-bottom: 1rem;
+      }
+
+      .about-text p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+      }
+
+      .about-image {
+        background: linear-gradient(45deg, #8b6f47, #6b4423);
+        height: 300px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 5rem;
+      }
+
+      /* Footer */
+      footer {
+        background: #6b4423;
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Cart Modal */
+      .cart-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+      }
+
+      .cart-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .close-cart {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #999;
+      }
+
+      /* Notification Animation */
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">
+          <i class="fas fa-coffee"></i>
+          Khmer Coffee House
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="#" class="cart-icon" onclick="toggleCart()">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" id="cartCount">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to Khmer Coffee House</h1>
+        <p>
+          Experience the finest Cambodian coffee beans, roasted to perfection
+        </p>
+        <a href="menu.html" class="btn">View Full Menu</a>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured" style="position: relative">
+      <h2 class="section-title">Featured Coffee</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg"
+              alt="Khmer Premium Black Coffee"
+            />
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Khmer Premium Black Coffee</h3>
+            <p class="product-description">
+              Strong and bold Cambodian coffee, locally sourced from Mondulkiri
+              province
+            </p>
+            <div class="product-price">$3.50</div>
+            <button class="add-to-cart" onclick="addToCart(1)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg"
+              alt="Iced Cambodian Latte"
+            />
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Iced Cambodian Latte</h3>
+            <p class="product-description">
+              Smooth and creamy iced coffee with fresh milk, perfect for hot
+              days
+            </p>
+            <div class="product-price">$4.25</div>
+            <button class="add-to-cart" onclick="addToCart(2)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg"
+              alt="Coconut Coffee"
+            />
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Coconut Coffee</h3>
+            <p class="product-description">
+              Unique Cambodian specialty - coffee with fresh coconut milk
+            </p>
+            <div class="product-price">$4.75</div>
+            <button class="add-to-cart" onclick="addToCart(3)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="about-preview">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>About Khmer Coffee House</h2>
+          <p>
+            Founded in 2020, Khmer Coffee House is dedicated to bringing you the
+            finest coffee experience in Cambodia. We source our beans directly
+            from local farmers in Mondulkiri and Ratanakiri provinces.
+          </p>
+          <p>
+            Our expert baristas are trained in both traditional Cambodian
+            brewing methods and modern coffee techniques, ensuring every cup is
+            perfect.
+          </p>
+          <a href="about.html" class="btn">Learn More</a>
+        </div>
+        <div class="about-image">
+          <i class="fas fa-coffee"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2025 Khmer Coffee House. All rights reserved. | Made with ❤️ in
+        Cambodia
+      </p>
+      <p>
+        Follow us on social media:
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+      </p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <div class="cart-header">
+          <h2>Your Order</h2>
+          <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-total" id="cartTotal">Total: $0.00</div>
+        <div class="cart-actions">
+          <!-- <button class="clear-cart-btn" onclick="clearCart()">
+            Clear Cart
+          </button> -->
+        </div>
+        <button class="checkout-btn btn" onclick="goToCheckout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Coffee products data
+      const products = [
+        {
+          id: 1,
+          title: "Khmer Premium Black Coffee",
+          description:
+            "Strong and bold Cambodian coffee, locally sourced from Mondulkiri province",
+          price: 3.5,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 2,
+          title: "Iced Cambodian Latte",
+          description:
+            "Smooth and creamy iced coffee with fresh milk, perfect for hot days",
+          price: 4.25,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 3,
+          title: "Coconut Coffee",
+          description:
+            "Unique Cambodian specialty - coffee with fresh coconut milk",
+          price: 4.75,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 4,
+          title: "Caramel Macchiato",
+          description: "Rich espresso with steamed milk and caramel syrup",
+          price: 5.25,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 5,
+          title: "Mocha Frappé",
+          description: "Blended coffee with chocolate and whipped cream",
+          price: 5.75,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 6,
+          title: "Traditional Cambodian Coffee",
+          description:
+            "Brewed using traditional methods with sweetened condensed milk",
+          price: 3.0,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 7,
+          title: "Espresso Shot",
+          description: "Double shot of premium Cambodian espresso beans",
+          price: 2.5,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 8,
+          title: "Cappuccino",
+          description: "Perfect balance of espresso, steamed milk, and foam",
+          price: 4.5,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+      ];
+
+      // Enhanced Cart Manager
+      class CartManager {
+        constructor() {
+          this.cart = this.loadCart();
+          this.updateCartCount();
+        }
+
+        loadCart() {
+          try {
+            const saved = localStorage.getItem("cart");
+            return saved ? JSON.parse(saved) : [];
+          } catch (error) {
+            console.error("Error loading cart:", error);
+            return [];
+          }
+        }
+
+        saveCart() {
+          try {
+            localStorage.setItem("cart", JSON.stringify(this.cart));
+          } catch (error) {
+            console.error("Error saving cart:", error);
+          }
+        }
+
+        addToCart(product) {
+          const existingItem = this.cart.find((item) => item.id === product.id);
+
+          if (existingItem) {
+            existingItem.quantity++;
+          } else {
+            this.cart.push({
+              ...product,
+              quantity: 1,
+            });
+          }
+
+          this.saveCart();
+          this.updateCartCount();
+          this.showNotification(`${product.title} added to cart!`);
+        }
+
+        removeFromCart(productId) {
+          const index = this.cart.findIndex((item) => item.id === productId);
+          if (index !== -1) {
+            const removedItem = this.cart[index];
+            this.cart.splice(index, 1);
+            this.saveCart();
+            this.updateCartCount();
+            this.showNotification(`${removedItem.title} removed from cart`);
+            return true;
+          }
+          return false;
+        }
+
+        updateQuantity(productId, change) {
+          const item = this.cart.find((item) => item.id === productId);
+          if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+              this.removeFromCart(productId);
+              return false;
+            }
+            this.saveCart();
+            this.updateCartCount();
+            return true;
+          }
+          return false;
+        }
+
+        clearCart() {
+          if (confirm("Are you sure you want to clear your entire cart?")) {
+            this.cart = [];
+            this.saveCart();
+            this.updateCartCount();
+            this.showNotification("Cart cleared");
+            return true;
+          }
+          return false;
+        }
+
+        getTotalItems() {
+          return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        getTotalPrice() {
+          return this.cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+          );
+        }
+
+        updateCartCount() {
+          const cartCount = document.getElementById("cartCount");
+          if (cartCount) {
+            cartCount.textContent = this.getTotalItems();
+          }
+        }
+
+        showNotification(message) {
+          const notification = document.createElement("div");
+          notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+          `;
+          notification.textContent = message;
+          document.body.appendChild(notification);
+
+          setTimeout(() => {
+            notification.remove();
+          }, 3000);
+        }
+      }
+
+      // Instantiate cart manager
+      const cartManager = new CartManager();
+
+      // Updated functions
+      function addToCart(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (product) {
+          cartManager.addToCart(product);
+        }
+      }
+
+      function toggleCart() {
+        const cartModal = document.getElementById("cartModal");
+        if (cartModal.style.display === "block") {
+          cartModal.style.display = "none";
+        } else {
+          renderCart();
+          cartModal.style.display = "block";
+        }
+      }
+
+      function renderCart() {
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+
+        if (cartManager.cart.length === 0) {
+          cartItems.innerHTML = `
+            <div class="empty-cart">
+              <i class="fas fa-shopping-cart"></i>
+              <p>Your cart is empty</p>
+              <small>Add some delicious coffee to get started!</small>
+            </div>
+          `;
+          cartTotal.textContent = "Total: $0.00";
+          return;
+        }
+
+        cartItems.innerHTML = cartManager.cart
+          .map(
+            (item) => `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${
+              item.title
+            }" class="cart-item-image">
+              <div class="cart-item-info">
+                <div class="cart-item-title">${item.title}</div>
+                <div class="cart-item-price">$${item.price.toFixed(
+                  2
+                )} each</div>
+              </div>
+              <div class="quantity-controls">
+                <button class="quantity-btn" onclick="updateCartItem(${
+                  item.id
+                }, -1)">-</button>
+                <span>${item.quantity}</span>
+                <button class="quantity-btn" onclick="updateCartItem(${
+                  item.id
+                }, 1)">+</button>
+                <button class="delete-btn" onclick="deleteCartItem(${
+                  item.id
+                })" title="Remove item">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        cartTotal.textContent = `Total: $${cartManager
+          .getTotalPrice()
+          .toFixed(2)}`;
+      }
+
+      function updateCartItem(productId, change) {
+        if (cartManager.updateQuantity(productId, change)) {
+          renderCart();
+        }
+      }
+
+      function deleteCartItem(productId) {
+        if (confirm("Remove this item from your cart?")) {
+          cartManager.removeFromCart(productId);
+          renderCart();
+        }
+      }
+
+      function clearCart() {
+        if (cartManager.clearCart()) {
+          renderCart();
+        }
+      }
+
+      function goToCheckout() {
+        if (cartManager.cart.length === 0) {
+          cartManager.showNotification("Your cart is empty!");
+          return;
+        }
+        window.location.href = "checkout.html";
+      }
+
+      // Close cart modal when clicking outside
+      window.onclick = function (event) {
+        const cartModal = document.getElementById("cartModal");
+        if (event.target === cartModal) {
+          cartModal.style.display = "none";
+        }
+      };
+
+      // Load cart count on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        cartManager.updateCartCount();
+      });
+    </script>
+  </body>
+</html>

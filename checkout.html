@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="https://p7.hiclipart.com/preview/141/595/807/logo-coffee-mockup-download-coffee-logo-display-prototype.jpg"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Khmer Coffee House</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8f5f0;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #6b4423, #8b6f47);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 0.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links li {
+        margin-left: 2rem;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #f4e4c1;
+      }
+
+      /* Checkout Hero */
+      .checkout-hero {
+        background: linear-gradient(
+          rgba(107, 68, 35, 0.9),
+          rgba(139, 111, 71, 0.9)
+        );
+        color: white;
+        text-align: center;
+        padding: 8rem 0 4rem;
+        margin-top: 80px;
+      }
+
+      .checkout-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .checkout-hero p {
+        font-size: 1.2rem;
+      }
+
+      /* Checkout Content */
+      .checkout-content {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 3rem;
+      }
+
+      .checkout-form-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-title {
+        color: #6b4423;
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+        border-bottom: 2px solid #ff6b6b;
+        padding-bottom: 1rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        color: #6b4423;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #8b6f47;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      /* Order Summary */
+      .order-summary {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+      }
+
+      .order-items {
+        margin-bottom: 1.5rem;
+      }
+
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .order-item:last-child {
+        border-bottom: none;
+      }
+
+      .item-info h4 {
+        color: #6b4423;
+        margin-bottom: 0.3rem;
+      }
+
+      .item-info p {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .item-price {
+        color: #ff6b6b;
+        font-weight: bold;
+      }
+
+      .order-totals {
+        border-top: 2px solid #f0f0f0;
+        padding-top: 1rem;
+        margin-top: 1rem;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+      }
+
+      .total-row.final {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #6b4423;
+        border-top: 2px solid #f0f0f0;
+        padding-top: 1rem;
+        margin-top: 1rem;
+      }
+
+      /* Payment Method */
+      .payment-methods {
+        margin: 2rem 0;
+      }
+
+      .payment-option {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .payment-option:hover {
+        border-color: #8b6f47;
+      }
+
+      .payment-option input[type="radio"] {
+        margin-right: 1rem;
+      }
+
+      .payment-option label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        flex: 1;
+      }
+
+      .payment-icon {
+        margin-right: 1rem;
+        font-size: 1.5rem;
+        color: #6b4423;
+      }
+
+      /* Location Selection */
+      .location-selection {
+        margin: 2rem 0;
+      }
+
+      .location-option {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .location-option:hover {
+        border-color: #8b6f47;
+      }
+
+      .location-option input[type="radio"] {
+        margin-right: 1rem;
+      }
+
+      .location-info {
+        flex: 1;
+      }
+
+      .location-name {
+        font-weight: bold;
+        color: #6b4423;
+        margin-bottom: 0.3rem;
+      }
+
+      .location-address {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .location-photo {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(45deg, #8b6f47, #6b4423);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin-left: 1rem;
+      }
+
+      /* Submit Button */
+      .submit-order-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 2rem;
+      }
+
+      .submit-order-btn:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+      }
+
+      /* Order Confirmation */
+      .confirmation-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 3000;
+      }
+
+      .confirmation-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 3rem;
+        border-radius: 15px;
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+      }
+
+      .confirmation-icon {
+        font-size: 4rem;
+        color: #4caf50;
+        margin-bottom: 1rem;
+      }
+
+      .confirmation-title {
+        color: #6b4423;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .confirmation-message {
+        color: #666;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      .order-number {
+        background: #f8f5f0;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        font-weight: bold;
+        color: #6b4423;
+      }
+
+      /* Footer */
+      footer {
+        background: #6b4423;
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+        margin-top: 4rem;
+      }
+
+      @media (max-width: 768px) {
+        .checkout-content {
+          grid-template-columns: 1fr;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .order-summary {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">
+          <i class="fas fa-coffee"></i>
+          Khmer Coffee House
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Checkout Hero -->
+    <section class="checkout-hero">
+      <h1>Checkout</h1>
+      <p>Complete your order for pickup</p>
+    </section>
+
+    <!-- Checkout Content -->
+    <div class="checkout-content">
+      <div class="checkout-form-section">
+        <h2 class="section-title">Pickup Information</h2>
+
+        <form id="checkoutForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <!-- Location Selection -->
+          <div class="location-selection">
+            <h3 style="color: #6b4423; margin-bottom: 1rem">
+              Select Pickup Location
+            </h3>
+
+            <div class="location-option">
+              <input
+                type="radio"
+                id="main-location"
+                name="location"
+                value="main"
+                checked
+              />
+              <label for="main-location">
+                <div class="location-info">
+                  <div class="location-name">Main Store - Street 240</div>
+                  <div class="location-address">
+                    #123, Street 240, Riverside, Phnom Penh
+                  </div>
+                </div>
+              </label>
+              <div class="location-photo">
+                <i class="fas fa-store"></i>
+              </div>
+            </div>
+
+            <div class="location-option">
+              <input
+                type="radio"
+                id="market-location"
+                name="location"
+                value="market"
+              />
+              <label for="market-location">
+                <div class="location-info">
+                  <div class="location-name">Central Market Location</div>
+                  <div class="location-address">
+                    Central Market Complex, Phnom Penh
+                  </div>
+                </div>
+              </label>
+              <div class="location-photo">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+            </div>
+
+            <div class="location-option">
+              <input
+                type="radio"
+                id="university-location"
+                name="location"
+                value="university"
+              />
+              <label for="university-location">
+                <div class="location-info">
+                  <div class="location-name">University Area</div>
+                  <div class="location-address">
+                    Near Royal University, Russian Blvd
+                  </div>
+                </div>
+              </label>
+              <div class="location-photo">
+                <i class="fas fa-university"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupTime">Preferred Pickup Time *</label>
+            <select id="pickupTime" name="pickupTime" required>
+              <option value="">Select pickup time</option>
+              <option value="asap">As soon as possible (15-20 min)</option>
+              <option value="30min">In 30 minutes</option>
+              <option value="1hour">In 1 hour</option>
+              <option value="2hours">In 2 hours</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="specialInstructions"
+              >Special Instructions (Optional)</label
+            >
+            <textarea
+              id="specialInstructions"
+              name="specialInstructions"
+              placeholder="Any special requests for your order..."
+            ></textarea>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="payment-methods">
+            <h3 style="color: #6b4423; margin-bottom: 1rem">Payment Method</h3>
+
+            <div class="payment-option">
+              <input
+                type="radio"
+                id="cash"
+                name="payment"
+                value="cash"
+                checked
+              />
+              <label for="cash">
+                <span class="payment-icon"
+                  ><i class="fas fa-money-bill-wave"></i
+                ></span>
+                <div>
+                  <div style="font-weight: bold; color: #6b4423">
+                    Cash on Pickup
+                  </div>
+                  <div style="color: #666; font-size: 0.9rem">
+                    Pay when you collect your order
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <div class="payment-option">
+              <input type="radio" id="aba" name="payment" value="aba" />
+              <label for="aba">
+                <span class="payment-icon"
+                  ><i class="fas fa-credit-card"></i
+                ></span>
+                <div>
+                  <div style="font-weight: bold; color: #6b4423">
+                    ABA Bank Transfer
+                  </div>
+                  <div style="color: #666; font-size: 0.9rem">
+                    Transfer to our ABA account
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <div class="payment-option">
+              <input type="radio" id="acleda" name="payment" value="acleda" />
+              <label for="acleda">
+                <span class="payment-icon"
+                  ><i class="fas fa-university"></i
+                ></span>
+                <div>
+                  <div style="font-weight: bold; color: #6b4423">
+                    ACLEDA Bank
+                  </div>
+                  <div style="color: #666; font-size: 0.9rem">
+                    Transfer to our ACLEDA account
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-order-btn">
+            <i class="fas fa-check"></i> Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h2 class="section-title">Order Summary</h2>
+
+        <div class="order-items" id="orderItems">
+          <!-- Order items will be loaded here -->
+        </div>
+
+        <div class="order-totals">
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Tax (10%):</span>
+            <span id="tax">$0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Service Fee:</span>
+            <span id="serviceFee">$0.50</span>
+          </div>
+          <div class="total-row final">
+            <span>Total:</span>
+            <span id="total">$0.00</span>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #f8f5f0;
+            border-radius: 8px;
+          "
+        >
+          <h4 style="color: #6b4423; margin-bottom: 0.5rem">
+            Pickup Information
+          </h4>
+          <p style="color: #666; font-size: 0.9rem">
+            Orders are typically ready within 15-20 minutes. You will receive a
+            confirmation SMS when your order is ready for pickup.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmationModal">
+      <div class="confirmation-content">
+        <div class="confirmation-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 class="confirmation-title">Order Confirmed!</h2>
+        <p class="confirmation-message">
+          Thank you for your order! We are preparing your coffee and will send
+          you an SMS when it's ready for pickup.
+        </p>
+        <div class="order-number" id="orderNumber">Order #: KH-2024-0001</div>
+        <button
+          class="btn"
+          onclick="closeConfirmation()"
+          style="
+            background: #6b4423;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+          "
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2024 Khmer Coffee House. All rights reserved. | Made with ❤️ in
+        Cambodia
+      </p>
+      <p>
+        Follow us on social media:
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+      </p>
+    </footer>
+
+    <script>
+      // Load cart items
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      document.addEventListener("DOMContentLoaded", function () {
+        loadOrderSummary();
+
+        // Handle form submission
+        document
+          .getElementById("checkoutForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            placeOrder();
+          });
+      });
+
+      function loadOrderSummary() {
+        const orderItems = document.getElementById("orderItems");
+        const subtotalEl = document.getElementById("subtotal");
+        const taxEl = document.getElementById("tax");
+        const totalEl = document.getElementById("total");
+
+        if (cart.length === 0) {
+          orderItems.innerHTML =
+            '<p style="text-align: center; color: #999; padding: 2rem;">Your cart is empty</p>';
+          updateTotals(0);
+          return;
+        }
+
+        orderItems.innerHTML = "";
+        let subtotal = 0;
+
+        cart.forEach((item) => {
+          const itemTotal = item.price * item.quantity;
+          subtotal += itemTotal;
+
+          const orderItem = document.createElement("div");
+          orderItem.className = "order-item";
+          orderItem.innerHTML = `
+                    <div class="item-info">
+                        <h4>${item.title}</h4>
+                        <p>Quantity: ${item.quantity}</p>
+                    </div>
+                    <div class="item-price">$${itemTotal.toFixed(2)}</div>
+                `;
+          orderItems.appendChild(orderItem);
+        });
+
+        updateTotals(subtotal);
+      }
+
+      function updateTotals(subtotal) {
+        const tax = subtotal * 0.1; // 10% tax
+        const serviceFee = 0.5;
+        const total = subtotal + tax + serviceFee;
+
+        document.getElementById("subtotal").textContent = `$${subtotal.toFixed(
+          2
+        )}`;
+        document.getElementById("tax").textContent = `$${tax.toFixed(2)}`;
+        document.getElementById("total").textContent = `$${total.toFixed(2)}`;
+      }
+
+      function placeOrder() {
+        // Generate order number
+        const orderNumber =
+          "KH-" +
+          new Date().getFullYear() +
+          "-" +
+          String(Math.floor(Math.random() * 10000)).padStart(4, "0");
+
+        // Get form data
+        const formData = new FormData(document.getElementById("checkoutForm"));
+        const orderData = Object.fromEntries(formData);
+
+        // Simulate order processing
+        setTimeout(() => {
+          // Show confirmation
+          document.getElementById(
+            "orderNumber"
+          ).textContent = `Order #: ${orderNumber}`;
+          document.getElementById("confirmationModal").style.display = "block";
+
+          // Clear cart
+          cart = [];
+          localStorage.setItem("cart", JSON.stringify(cart));
+
+          // Save order info (in real app, this would go to a database)
+          const orderInfo = {
+            orderNumber: orderNumber,
+            customerInfo: orderData,
+            items: JSON.parse(localStorage.getItem("cart")) || [],
+            total: document.getElementById("total").textContent,
+            timestamp: new Date().toISOString(),
+          };
+          localStorage.setItem("lastOrder", JSON.stringify(orderInfo));
+        }, 1000);
+      }
+
+      function closeConfirmation() {
+        document.getElementById("confirmationModal").style.display = "none";
+        window.location.href = "index.html";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("confirmationModal");
+        if (event.target === modal) {
+          closeConfirmation();
+        }
+      };
+    </script>
+  </body>
+</html>

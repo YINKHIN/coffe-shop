@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="https://p7.hiclipart.com/preview/141/595/807/logo-coffee-mockup-download-coffee-logo-display-prototype.jpg"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu - Khmer Coffee House</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8f5f0;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #6b4423, #8b6f47);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 0.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links li {
+        margin-left: 2rem;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #f4e4c1;
+      }
+
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff6b6b;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+            rgba(107, 68, 35, 0.8),
+            rgba(139, 111, 71, 0.8)
+          ),
+          url("https://texascoffeeschool.com/wp-content/uploads/2021/10/DSC_0052-scaled.jpg")
+            no-repeat center center/cover;
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-top: 80px;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: #ff6b6b;
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Menu Styles */
+      .menu-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .category-section {
+        padding: 4rem 0;
+      }
+
+      .category-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: #6b4423;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .menu-item {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .menu-item-image {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .menu-item-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: #ff6b6b;
+        color: white;
+        padding: 0.3rem 0.6rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+      }
+
+      .menu-item-info {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .menu-item-title {
+        font-size: 1.3rem;
+        color: #6b4423;
+      }
+
+      .menu-item-price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #ff6b6b;
+      }
+
+      .menu-item-description {
+        color: #666;
+        margin-bottom: 1rem;
+        flex: 1;
+      }
+
+      .add-to-cart {
+        width: 100%;
+        padding: 0.8rem;
+        background: #6b4423;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .add-to-cart:hover {
+        background: #8b6f47;
+      }
+
+      /* Footer */
+      footer {
+        background: #6b4423;
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+        margin-top: 4rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Cart Modal */
+      .cart-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+      }
+
+      .cart-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .close-cart {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #999;
+      }
+
+      /* Cart Item Styles */
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        position: relative;
+      }
+
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+
+      .cart-item-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 1rem;
+        flex-shrink: 0;
+      }
+
+      .cart-item-info {
+        flex: 1;
+        margin-right: 1rem;
+      }
+
+      .cart-item-title {
+        font-weight: bold;
+        color: #6b4423;
+        margin-bottom: 0.3rem;
+      }
+
+      .cart-item-price {
+        color: #ff6b6b;
+        font-size: 0.9rem;
+      }
+
+      /* Quantity Controls */
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .quantity-btn {
+        background: #f0f0f0;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .quantity-btn:hover {
+        background: #e0e0e0;
+      }
+
+      .delete-btn {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0.5rem;
+        transition: all 0.3s;
+      }
+
+      .delete-btn:hover {
+        background: #ff5252;
+        transform: scale(1.1);
+      }
+
+      .delete-btn i {
+        font-size: 0.9rem;
+      }
+
+      .empty-cart {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: #999;
+      }
+
+      .empty-cart i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: #d4a574;
+      }
+
+      .empty-cart p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      .cart-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 2px solid #f0f0f0;
+      }
+
+      .clear-cart-btn {
+        background: transparent;
+        color: #ff6b6b;
+        border: 2px solid #ff6b6b;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+      }
+
+      .clear-cart-btn:hover {
+        background: #ff6b6b;
+        color: white;
+      }
+
+      @media (max-width: 480px) {
+        .cart-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .cart-item-image {
+          align-self: flex-start;
+        }
+
+        .quantity-controls {
+          align-self: flex-end;
+        }
+
+        .cart-actions {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+
+      /* Notification Animation */
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">
+          <i class="fas fa-coffee"></i>
+          Khmer Coffee House
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="#" class="cart-icon" onclick="toggleCart()">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" id="cartCount">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Our Menu</h1>
+        <p>
+          Explore our wide selection of traditional Cambodian coffees, specialty
+          drinks, teas, and more
+        </p>
+        <a href="index.html" class="btn">Back to Home</a>
+      </div>
+    </section>
+
+    <!-- Menu Container -->
+    <div class="menu-container">
+      <!-- Traditional Cambodian Coffee -->
+      <div class="category-section">
+        <h2 class="category-title">Traditional Cambodian Coffee</h2>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">LOCAL SPECIAL</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Khmer Premium Black Coffee</h3>
+                <span class="menu-item-price">$3.50</span>
+              </div>
+              <p class="menu-item-description">
+                Strong and bold Cambodian coffee, locally sourced from
+                Mondulkiri province
+              </p>
+              <button class="add-to-cart" onclick="addToCart(1)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">ICED</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Iced Cambodian Latte</h3>
+                <span class="menu-item-price">$4.25</span>
+              </div>
+              <p class="menu-item-description">
+                Smooth and creamy iced coffee with fresh milk, perfect for hot
+                days
+              </p>
+              <button class="add-to-cart" onclick="addToCart(2)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">LOCAL SPECIAL</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Coconut Coffee</h3>
+                <span class="menu-item-price">$4.75</span>
+              </div>
+              <p class="menu-item-description">
+                Unique Cambodian specialty - premium coffee blended with fresh
+                coconut milk. A tropical delight!
+              </p>
+              <button class="add-to-cart" onclick="addToCart(3)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">BLENDED</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Mocha Frappé</h3>
+                <span class="menu-item-price">$5.75</span>
+              </div>
+              <p class="menu-item-description">
+                Blended coffee with rich chocolate and topped with whipped
+                cream. Perfect for chocolate lovers!
+              </p>
+              <button class="add-to-cart" onclick="addToCart(4)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">CARAMEL</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Iced Caramel Macchiato</h3>
+                <span class="menu-item-price">$5.25</span>
+              </div>
+              <p class="menu-item-description">
+                Iced espresso with vanilla syrup, milk, and caramel drizzle.
+                Sweet and refreshing!
+              </p>
+              <button class="add-to-cart" onclick="addToCart(5)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">CLASSIC</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Iced Americano</h3>
+                <span class="menu-item-price">$3.75</span>
+              </div>
+              <p class="menu-item-description">
+                Cold water and espresso over ice. Clean, refreshing, and perfect
+                for hot weather.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(6)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">CREAMY</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Vietnamese Iced Coffee</h3>
+                <span class="menu-item-price">$4.50</span>
+              </div>
+              <p class="menu-item-description">
+                Strong coffee with condensed milk, served over ice. Rich, sweet,
+                and intensely flavorful.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(7)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cold Brew & Specialty -->
+      <div class="category-section">
+        <h2 class="category-title">Cold Brew & Specialty</h2>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">PREMIUM</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Cold Brew Coffee</h3>
+                <span class="menu-item-price">$4.50</span>
+              </div>
+              <p class="menu-item-description">
+                24-hour steeped Cambodian beans. Smooth, less acidic, and highly
+                caffeinated. Served over ice.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(8)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">DOUBLE</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Double Espresso</h3>
+                <span class="menu-item-price">$3.50</span>
+              </div>
+              <p class="menu-item-description">
+                Two shots of our premium Cambodian espresso. Perfect for those
+                who need an extra boost.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(9)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">FOAM</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Macchiato</h3>
+                <span class="menu-item-price">$3.75</span>
+              </div>
+              <p class="menu-item-description">
+                Espresso "marked" with steamed milk foam. Strong coffee flavor
+                with a touch of creaminess.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(10)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">DECAF</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Decaf Coffee</h3>
+                <span class="menu-item-price">$3.25</span>
+              </div>
+              <p class="menu-item-description">
+                All the flavor without the caffeine. Perfect for evening
+                enjoyment or caffeine-sensitive customers.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(11)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">LUNGO</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Lungo</h3>
+                <span class="menu-item-price">$3.00</span>
+              </div>
+              <p class="menu-item-description">
+                Long espresso with more water. Milder than regular espresso but
+                stronger than Americano.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(12)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">SHORT</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Ristretto</h3>
+                <span class="menu-item-price">$2.75</span>
+              </div>
+              <p class="menu-item-description">
+                Concentrated espresso shot with less water. Intense flavor and
+                rich crema. For true coffee connoisseurs.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(13)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flavored Coffees -->
+      <div class="category-section">
+        <h2 class="category-title">Flavored Coffees</h2>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">HAZELNUT</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Hazelnut Latte</h3>
+                <span class="menu-item-price">$5.00</span>
+              </div>
+              <p class="menu-item-description">
+                Smooth latte with rich hazelnut syrup. Nutty, sweet, and
+                perfectly balanced.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(14)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">VANILLA</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Vanilla Latte</h3>
+                <span class="menu-item-price">$4.75</span>
+              </div>
+              <p class="menu-item-description">
+                Classic latte with vanilla syrup. Sweet, aromatic, and
+                universally loved.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(15)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">ALMOND</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Almond Latte</h3>
+                <span class="menu-item-price">$5.25</span>
+              </div>
+              <p class="menu-item-description">
+                Delicate almond flavor combined with our premium espresso.
+                Subtle nuttiness with every sip.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(16)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">COCONUT</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Coconut Latte</h3>
+                <span class="menu-item-price">$5.00</span>
+              </div>
+              <p class="menu-item-description">
+                Tropical coconut flavor with our signature espresso. Creamy,
+                exotic, and delicious.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(17)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">IRISH</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Irish Coffee</h3>
+                <span class="menu-item-price">$6.50</span>
+              </div>
+              <p class="menu-item-description">
+                Hot coffee with Irish whiskey, brown sugar, and whipped cream.
+                Adult-only specialty drink.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(18)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">SPICED</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Pumpkin Spice Latte</h3>
+                <span class="menu-item-price">$5.50</span>
+              </div>
+              <p class="menu-item-description">
+                Seasonal favorite with pumpkin, cinnamon, nutmeg, and cloves.
+                Warm and comforting.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(19)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg');
+              "
+            >
+              <span class="menu-item-badge">MINT</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Peppermint Mocha</h3>
+                <span class="menu-item-price">$5.75</span>
+              </div>
+              <p class="menu-item-description">
+                Rich mocha with peppermint syrup. Refreshing mint combined with
+                chocolate and coffee.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(20)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg');
+              "
+            >
+              <span class="menu-item-badge">BUTTERSCOTCH</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Butterscotch Latte</h3>
+                <span class="menu-item-price">$5.25</span>
+              </div>
+              <p class="menu-item-description">
+                Sweet butterscotch flavor combined with espresso. Rich, buttery,
+                and indulgent.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(21)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tea Selection -->
+      <div class="category-section">
+        <h2 class="category-title">Tea Selection</h2>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">CLASSIC</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Green Tea</h3>
+                <span class="menu-item-price">$2.50</span>
+              </div>
+              <p class="menu-item-description">
+                Premium jasmine green tea. Light, refreshing, and full of
+                antioxidants.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(22)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">HERBAL</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Herbal Tea</h3>
+                <span class="menu-item-price">$3.00</span>
+              </div>
+              <p class="menu-item-description">
+                Caffeine-free blend of Cambodian herbs. Calming and therapeutic
+                properties.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(23)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">SPICED</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Chai Latte</h3>
+                <span class="menu-item-price">$4.00</span>
+              </div>
+              <p class="menu-item-description">
+                Black tea with steamed milk and aromatic spices. Warm,
+                comforting, and flavorful.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(24)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">BLACK</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Black Tea</h3>
+                <span class="menu-item-price">$2.75</span>
+              </div>
+              <p class="menu-item-description">
+                Premium black tea from Cambodia. Bold, robust flavor with
+                natural antioxidants.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(25)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">LEMONGRASS</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Lemongrass Tea</h3>
+                <span class="menu-item-price">$3.25</span>
+              </div>
+              <p class="menu-item-description">
+                Fresh lemongrass steeped in hot water. Refreshing, citrusy, and
+                naturally caffeine-free.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(26)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">JASMINE</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Jasmine Tea</h3>
+                <span class="menu-item-price">$3.50</span>
+              </div>
+              <p class="menu-item-description">
+                Delicate jasmine-scented green tea. Floral aroma with a subtle,
+                sweet taste.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(27)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">OOLONG</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Oolong Tea</h3>
+                <span class="menu-item-price">$3.75</span>
+              </div>
+              <p class="menu-item-description">
+                Partially fermented tea with complex flavors. Between green and
+                black tea in oxidation.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(28)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">WHITE</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">White Tea</h3>
+                <span class="menu-item-price">$4.00</span>
+              </div>
+              <p class="menu-item-description">
+                Delicate white tea with subtle flavors. Minimally processed and
+                naturally sweet.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(29)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iced Tea & Specialties -->
+      <div class="category-section">
+        <h2 class="category-title">Iced Tea & Specialties</h2>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">CLASSIC</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Iced Tea</h3>
+                <span class="menu-item-price">$2.75</span>
+              </div>
+              <p class="menu-item-description">
+                Freshly brewed black tea served over ice. Classic, refreshing,
+                and perfect for hot days.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(30)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">GREEN</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Iced Green Tea</h3>
+                <span class="menu-item-price">$3.25</span>
+              </div>
+              <p class="menu-item-description">
+                Premium green tea served over ice. Light, refreshing, and packed
+                with antioxidants.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(31)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">LEMON</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Iced Lemon Tea</h3>
+                <span class="menu-item-price">$3.50</span>
+              </div>
+              <p class="menu-item-description">
+                Black tea with fresh lemon slices and ice. Tangy, refreshing,
+                and perfect for summer.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(32)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">PEACH</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Peach Iced Tea</h3>
+                <span class="menu-item-price">$3.75</span>
+              </div>
+              <p class="menu-item-description">
+                Black tea with peach syrup and fresh peach slices. Sweet,
+                fruity, and refreshing.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(33)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">MILK</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Thai Milk Tea</h3>
+                <span class="menu-item-price">$4.25</span>
+              </div>
+              <p class="menu-item-description">
+                Strong black tea with condensed milk and spices. Creamy, sweet,
+                and authentically Thai.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(34)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">MATCHA</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Matcha Latte</h3>
+                <span class="menu-item-price">$5.00</span>
+              </div>
+              <p class="menu-item-description">
+                Premium Japanese matcha with steamed milk. Earthy, creamy, and
+                packed with antioxidants.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(35)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">TAPIOCA</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Bubble Tea</h3>
+                <span class="menu-item-price">$4.00</span>
+              </div>
+              <p class="menu-item-description">
+                Choice of tea with chewy tapioca pearls. Fun, trendy, and
+                customizable.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(36)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">HONEY</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Honey Lemon Tea</h3>
+                <span class="menu-item-price">$3.50</span>
+              </div>
+              <p class="menu-item-description">
+                Black tea with honey and fresh lemon. Soothing, sweet, and
+                perfect for sore throats.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(37)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hot Chocolate & Other Drinks -->
+      <div class="category-section">
+        <h2 class="category-title">Hot Chocolate & Other Drinks</h2>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">CLASSIC</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Hot Chocolate</h3>
+                <span class="menu-item-price">$3.75</span>
+              </div>
+              <p class="menu-item-description">
+                Rich, creamy hot chocolate made with real cocoa. Topped with
+                whipped cream and chocolate shavings.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(38)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">WHITE</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">White Hot Chocolate</h3>
+                <span class="menu-item-price">$4.25</span>
+              </div>
+              <p class="menu-item-description">
+                Creamy white chocolate drink. Sweet, velvety, and perfect for
+                those who prefer white chocolate.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(39)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">MINT</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Peppermint Hot Chocolate</h3>
+                <span class="menu-item-price">$4.50</span>
+              </div>
+              <p class="menu-item-description">
+                Hot chocolate with peppermint syrup. Festive, refreshing, and
+                perfect for the holiday season.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(40)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">CARAMEL</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Salted Caramel Hot Chocolate</h3>
+                <span class="menu-item-price">$4.75</span>
+              </div>
+              <p class="menu-item-description">
+                Rich hot chocolate with salted caramel syrup. Sweet and salty
+                perfection in every sip.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(41)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">SPICED</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Mexican Hot Chocolate</h3>
+                <span class="menu-item-price">$4.50</span>
+              </div>
+              <p class="menu-item-description">
+                Hot chocolate with cinnamon and chili. Warm spices add depth and
+                a subtle kick to this classic drink.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(42)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div
+              class="menu-item-image"
+              style="
+                background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80');
+              "
+            >
+              <span class="menu-item-badge">MALTED</span>
+            </div>
+            <div class="menu-item-info">
+              <div class="menu-item-header">
+                <h3 class="menu-item-title">Malted Milk</h3>
+                <span class="menu-item-price">$3.50</span>
+              </div>
+              <p class="menu-item-description">
+                Warm malted milk drink. Comforting, nostalgic, and perfect for a
+                cozy evening.
+              </p>
+              <button class="add-to-cart" onclick="addToCart(43)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2025 Khmer Coffee House. All rights reserved. | Made with ❤️ in
+        Cambodia
+      </p>
+      <p>
+        Follow us on social media:
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+      </p>
+      <p>
+        <i class="fas fa-leaf"></i> Sustainability Promise: Direct trade with
+        Cambodian farmers
+      </p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <div class="cart-header">
+          <h2>Your Order</h2>
+          <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-total" id="cartTotal">Total: $0.00</div>
+        <div class="cart-actions">
+          <!-- <button class="clear-cart-btn" onclick="clearCart()">
+            Clear Cart
+          </button> -->
+        </div>
+        <button class="checkout-btn btn" onclick="goToCheckout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Menu products data
+      const products = [
+        {
+          id: 1,
+          title: "Khmer Premium Black Coffee",
+          description:
+            "Strong and bold Cambodian coffee, locally sourced from Mondulkiri province",
+          price: 3.5,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 2,
+          title: "Iced Cambodian Latte",
+          description:
+            "Smooth and creamy iced coffee with fresh milk, perfect for hot days",
+          price: 4.25,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 3,
+          title: "Coconut Coffee",
+          description:
+            "Unique Cambodian specialty - premium coffee blended with fresh coconut milk. A tropical delight!",
+          price: 4.75,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 4,
+          title: "Mocha Frappé",
+          description:
+            "Blended coffee with rich chocolate and topped with whipped cream. Perfect for chocolate lovers!",
+          price: 5.75,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 5,
+          title: "Iced Caramel Macchiato",
+          description:
+            "Iced espresso with vanilla syrup, milk, and caramel drizzle. Sweet and refreshing!",
+          price: 5.25,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 6,
+          title: "Iced Americano",
+          description:
+            "Cold water and espresso over ice. Clean, refreshing, and perfect for hot weather.",
+          price: 3.75,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 7,
+          title: "Vietnamese Iced Coffee",
+          description:
+            "Strong coffee with condensed milk, served over ice. Rich, sweet, and intensely flavorful.",
+          price: 4.5,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 8,
+          title: "Cold Brew Coffee",
+          description:
+            "24-hour steeped Cambodian beans. Smooth, less acidic, and highly caffeinated. Served over ice.",
+          price: 4.5,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 9,
+          title: "Double Espresso",
+          description:
+            "Two shots of our premium Cambodian espresso. Perfect for those who need an extra boost.",
+          price: 3.5,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 10,
+          title: "Macchiato",
+          description:
+            'Espresso "marked" with steamed milk foam. Strong coffee flavor with a touch of creaminess.',
+          price: 3.75,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 11,
+          title: "Decaf Coffee",
+          description:
+            "All the flavor without the caffeine. Perfect for evening enjoyment or caffeine-sensitive customers.",
+          price: 3.25,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 12,
+          title: "Lungo",
+          description:
+            "Long espresso with more water. Milder than regular espresso but stronger than Americano.",
+          price: 3.0,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 13,
+          title: "Ristretto",
+          description:
+            "Concentrated espresso shot with less water. Intense flavor and rich crema. For true coffee connoisseurs.",
+          price: 2.75,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 14,
+          title: "Hazelnut Latte",
+          description:
+            "Smooth latte with rich hazelnut syrup. Nutty, sweet, and perfectly balanced.",
+          price: 5.0,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 15,
+          title: "Vanilla Latte",
+          description:
+            "Classic latte with vanilla syrup. Sweet, aromatic, and universally loved.",
+          price: 4.75,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 16,
+          title: "Almond Latte",
+          description:
+            "Delicate almond flavor combined with our premium espresso. Subtle nuttiness with every sip.",
+          price: 5.25,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 17,
+          title: "Coconut Latte",
+          description:
+            "Tropical coconut flavor with our signature espresso. Creamy, exotic, and delicious.",
+          price: 5.0,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 18,
+          title: "Irish Coffee",
+          description:
+            "Hot coffee with Irish whiskey, brown sugar, and whipped cream. Adult-only specialty drink.",
+          price: 6.5,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 19,
+          title: "Pumpkin Spice Latte",
+          description:
+            "Seasonal favorite with pumpkin, cinnamon, nutmeg, and cloves. Warm and comforting.",
+          price: 5.5,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 20,
+          title: "Peppermint Mocha",
+          description:
+            "Rich mocha with peppermint syrup. Refreshing mint combined with chocolate and coffee.",
+          price: 5.75,
+          image:
+            "https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/6/52dcded1-5859-4273-a44a-04e3a5a82a0c_472317.jpg",
+        },
+        {
+          id: 21,
+          title: "Butterscotch Latte",
+          description:
+            "Sweet butterscotch flavor combined with espresso. Rich, buttery, and indulgent.",
+          price: 5.25,
+          image:
+            "https://images.ctfassets.net/27hc2gu70btq/5jPVnbfa1XnU9XqG3kEiNP/9fb8df7e2eeeb722df49ec193a0f15cc/03-Sub-Images_696-512.jpg?w=696&h=512&fl=progressive&q=100&fm=jpg",
+        },
+        {
+          id: 22,
+          title: "Green Tea",
+          description:
+            "Premium jasmine green tea. Light, refreshing, and full of antioxidants.",
+          price: 2.5,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 23,
+          title: "Herbal Tea",
+          description:
+            "Caffeine-free blend of Cambodian herbs. Calming and therapeutic properties.",
+          price: 3.0,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 24,
+          title: "Chai Latte",
+          description:
+            "Black tea with steamed milk and aromatic spices. Warm, comforting, and flavorful.",
+          price: 4.0,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 25,
+          title: "Black Tea",
+          description:
+            "Premium black tea from Cambodia. Bold, robust flavor with natural antioxidants.",
+          price: 2.75,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 26,
+          title: "Lemongrass Tea",
+          description:
+            "Fresh lemongrass steeped in hot water. Refreshing, citrusy, and naturally caffeine-free.",
+          price: 3.25,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 27,
+          title: "Jasmine Tea",
+          description:
+            "Delicate jasmine-scented green tea. Floral aroma with a subtle, sweet taste.",
+          price: 3.5,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 28,
+          title: "Oolong Tea",
+          description:
+            "Partially fermented tea with complex flavors. Between green and black tea in oxidation.",
+          price: 3.75,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 29,
+          title: "White Tea",
+          description:
+            "Delicate white tea with subtle flavors. Minimally processed and naturally sweet.",
+          price: 4.0,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 30,
+          title: "Iced Tea",
+          description:
+            "Freshly brewed black tea served over ice. Classic, refreshing, and perfect for hot days.",
+          price: 2.75,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 31,
+          title: "Iced Green Tea",
+          description:
+            "Premium green tea served over ice. Light, refreshing, and packed with antioxidants.",
+          price: 3.25,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 32,
+          title: "Iced Lemon Tea",
+          description:
+            "Black tea with fresh lemon slices and ice. Tangy, refreshing, and perfect for summer.",
+          price: 3.5,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 33,
+          title: "Peach Iced Tea",
+          description:
+            "Black tea with peach syrup and fresh peach slices. Sweet, fruity, and refreshing.",
+          price: 3.75,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 34,
+          title: "Thai Milk Tea",
+          description:
+            "Strong black tea with condensed milk and spices. Creamy, sweet, and authentically Thai.",
+          price: 4.25,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 35,
+          title: "Matcha Latte",
+          description:
+            "Premium Japanese matcha with steamed milk. Earthy, creamy, and packed with antioxidants.",
+          price: 5.0,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 36,
+          title: "Bubble Tea",
+          description:
+            "Choice of tea with chewy tapioca pearls. Fun, trendy, and customizable.",
+          price: 4.0,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 37,
+          title: "Honey Lemon Tea",
+          description:
+            "Black tea with honey and fresh lemon. Soothing, sweet, and perfect for sore throats.",
+          price: 3.5,
+          image:
+            "https://images.unsplash.com/photo-1571934811377-2e55f13d9a83?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 38,
+          title: "Hot Chocolate",
+          description:
+            "Rich, creamy hot chocolate made with real cocoa. Topped with whipped cream and chocolate shavings.",
+          price: 3.75,
+          image:
+            "https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 39,
+          title: "White Hot Chocolate",
+          description:
+            "Creamy white chocolate drink. Sweet, velvety, and perfect for those who prefer white chocolate.",
+          price: 4.25,
+          image:
+            "https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 40,
+          title: "Peppermint Hot Chocolate",
+          description:
+            "Hot chocolate with peppermint syrup. Festive, refreshing, and perfect for the holiday season.",
+          price: 4.5,
+          image:
+            "https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 41,
+          title: "Salted Caramel Hot Chocolate",
+          description:
+            "Rich hot chocolate with salted caramel syrup. Sweet and salty perfection in every sip.",
+          price: 4.75,
+          image:
+            "https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 42,
+          title: "Mexican Hot Chocolate",
+          description:
+            "Hot chocolate with cinnamon and chili. Warm spices add depth and a subtle kick to this classic drink.",
+          price: 4.5,
+          image:
+            "https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+        {
+          id: 43,
+          title: "Malted Milk",
+          description:
+            "Warm malted milk drink. Comforting, nostalgic, and perfect for a cozy evening.",
+          price: 3.5,
+          image:
+            "https://images.unsplash.com/photo-1542994983-8dc055b44c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=696&h=512&q=80",
+        },
+      ];
+
+      // Enhanced Cart Manager
+      class CartManager {
+        constructor() {
+          this.cart = this.loadCart();
+          this.updateCartCount();
+        }
+
+        loadCart() {
+          try {
+            const saved = localStorage.getItem("cart");
+            return saved ? JSON.parse(saved) : [];
+          } catch (error) {
+            console.error("Error loading cart:", error);
+            return [];
+          }
+        }
+
+        saveCart() {
+          try {
+            localStorage.setItem("cart", JSON.stringify(this.cart));
+          } catch (error) {
+            console.error("Error saving cart:", error);
+          }
+        }
+
+        addToCart(product) {
+          const existingItem = this.cart.find((item) => item.id === product.id);
+
+          if (existingItem) {
+            existingItem.quantity++;
+          } else {
+            this.cart.push({
+              ...product,
+              quantity: 1,
+            });
+          }
+
+          this.saveCart();
+          this.updateCartCount();
+          this.showNotification(`${product.title} added to cart!`);
+        }
+
+        removeFromCart(productId) {
+          const index = this.cart.findIndex((item) => item.id === productId);
+          if (index !== -1) {
+            const removedItem = this.cart[index];
+            this.cart.splice(index, 1);
+            this.saveCart();
+            this.updateCartCount();
+            this.showNotification(`${removedItem.title} removed from cart`);
+            return true;
+          }
+          return false;
+        }
+
+        updateQuantity(productId, change) {
+          const item = this.cart.find((item) => item.id === productId);
+          if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+              this.removeFromCart(productId);
+              return false;
+            }
+            this.saveCart();
+            this.updateCartCount();
+            return true;
+          }
+          return false;
+        }
+
+        clearCart() {
+          if (confirm("Are you sure you want to clear your entire cart?")) {
+            this.cart = [];
+            this.saveCart();
+            this.updateCartCount();
+            this.showNotification("Cart cleared");
+            return true;
+          }
+          return false;
+        }
+
+        getTotalItems() {
+          return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        getTotalPrice() {
+          return this.cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+          );
+        }
+
+        updateCartCount() {
+          const cartCount = document.getElementById("cartCount");
+          if (cartCount) {
+            cartCount.textContent = this.getTotalItems();
+          }
+        }
+
+        showNotification(message) {
+          const notification = document.createElement("div");
+          notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+          `;
+          notification.textContent = message;
+          document.body.appendChild(notification);
+
+          setTimeout(() => {
+            notification.remove();
+          }, 3000);
+        }
+      }
+
+      // Instantiate cart manager
+      const cartManager = new CartManager();
+
+      // Updated functions
+      function addToCart(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (product) {
+          cartManager.addToCart(product);
+        }
+      }
+
+      function toggleCart() {
+        const cartModal = document.getElementById("cartModal");
+        if (cartModal.style.display === "block") {
+          cartModal.style.display = "none";
+        } else {
+          renderCart();
+          cartModal.style.display = "block";
+        }
+      }
+
+      function renderCart() {
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+
+        if (cartManager.cart.length === 0) {
+          cartItems.innerHTML = `
+            <div class="empty-cart">
+              <i class="fas fa-shopping-cart"></i>
+              <p>Your cart is empty</p>
+              <small>Add some delicious coffee to get started!</small>
+            </div>
+          `;
+          cartTotal.textContent = "Total: $0.00";
+          return;
+        }
+
+        cartItems.innerHTML = cartManager.cart
+          .map(
+            (item) => `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${
+              item.title
+            }" class="cart-item-image">
+              <div class="cart-item-info">
+                <div class="cart-item-title">${item.title}</div>
+                <div class="cart-item-price">$${item.price.toFixed(
+                  2
+                )} each</div>
+              </div>
+              <div class="quantity-controls">
+                <button class="quantity-btn" onclick="updateCartItem(${
+                  item.id
+                }, -1)">-</button>
+                <span>${item.quantity}</span>
+                <button class="quantity-btn" onclick="updateCartItem(${
+                  item.id
+                }, 1)">+</button>
+                <button class="delete-btn" onclick="deleteCartItem(${
+                  item.id
+                })" title="Remove item">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        cartTotal.textContent = `Total: $${cartManager
+          .getTotalPrice()
+          .toFixed(2)}`;
+      }
+
+      function updateCartItem(productId, change) {
+        if (cartManager.updateQuantity(productId, change)) {
+          renderCart();
+        }
+      }
+
+      function deleteCartItem(productId) {
+        if (confirm("Remove this item from your cart?")) {
+          cartManager.removeFromCart(productId);
+          renderCart();
+        }
+      }
+
+      function clearCart() {
+        if (cartManager.clearCart()) {
+          renderCart();
+        }
+      }
+
+      function goToCheckout() {
+        if (cartManager.cart.length === 0) {
+          cartManager.showNotification("Your cart is empty!");
+          return;
+        }
+        window.location.href = "checkout.html";
+      }
+
+      // Close cart modal when clicking outside
+      window.onclick = function (event) {
+        const cartModal = document.getElementById("cartModal");
+        if (event.target === cartModal) {
+          cartModal.style.display = "none";
+        }
+      };
+
+      // Load cart count on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        cartManager.updateCartCount();
+      });
+    </script>
+  </body>
+</html>
